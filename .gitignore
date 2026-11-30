@@ -2,7 +2,11 @@
 data/raw/
 data/processed/
 notebooks/Homework.ipynb
-data/interim/
+notebooks/1362727_Kamguia_Assignment4.ipynb
+notebooks/1362727_Kamguia_Assignment4.pdf
+notebooks/1362727_Kamguia_Assignment4_interactive.html
+notebooks/1362727_Kamguia_Assignment4_interactive.ipynb
+
 data/external/
 
 # Models
