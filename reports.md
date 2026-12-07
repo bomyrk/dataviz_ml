@@ -121,7 +121,25 @@ Simple linear regression predicting `MaxTemp` from 4 features
 All signs are physically consistent. `MinTemp` + `Sunshine` together
 explain the majority of variance. See `reports/figures/regression_maxtemp.png`.
 
+### 4.6 SHAP Analysis
 
+SHAP (Lundberg & Lee, 2017) provides exact Shapley values for tree models.
+Plots generated with `src/modeling/shap_analysis.py`.
+
+| Figure | File |
+|---|---|
+| Summary (beeswarm) | `reports/figures/shap_summary_xgboost.png` |
+| Global importance | `reports/figures/shap_importance_xgboost.png` |
+| Dependence (top 2) | `reports/figures/shap_dependence_xgboost.png` |
+| Interaction | `reports/figures/shap_interaction_xgboost.png` |
+| Force (rain) | `reports/figures/shap_force_rain_xgboost.png` |
+| Force (no rain) | `reports/figures/shap_force_no_rain_xgboost.png` |
+
+**Key findings:**
+1. `WindGustSpeed` and `Humidity3pm` dominate (autocorrelation + moisture content)
+2. `Pressure3pm` acts as a bimodal switch: low pressure → rain, high → no rain
+3. Humidity × temperature interaction: high humidity + warm → stronger rain signal
+4. Confirms XGBoost's non-linear advantage over linear baselines   
 ---
 
 ## 5. Discussion
