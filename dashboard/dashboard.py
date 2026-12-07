@@ -366,6 +366,22 @@ with tab_model:
         c.metric("F1 (test)", f"{m['f1']:.3f}")
     st.caption("Trained on 2007–2015, tested once on 2016–2017. "
                "Compared against Logistic Regression and LinearSVC.")
+               
+    st.markdown("""
+    1. Cross-validation (5 chronological folds, mean ± std)
+
+    | Model | PR-AUC | F1 |
+    |---|---|---|
+    | Logistic Regression | 0.702 ± 0.020 | 0.630 ± 0.015 |
+    | LinearSVC | 0.702 ± 0.019 | 0.581 ± 0.020 |
+    | **XGBoost (tuned)** | **0.759 ± 0.015** | **0.662 ± 0.017** |
+
+    2. Test set (one-time evaluation)
+
+    | Model | PR-AUC | ROC-AUC | F1 |
+    |---|---|---|---|
+    | **XGBoost (tuned)** | **0.7416** | **0.8863** | **0.6619** |
+    """)
     figs = ROOT / "reports" / "figures"
     for name, title in [("importance_xgboost.png", "Top features"),
                         ("roc_pr_xgboost.png", "ROC and precision-recall curves"),
